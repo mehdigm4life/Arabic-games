@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة تجريبية للترجمة</title>
+<style>
+@font-face {font-family: NotoArabic; src: url('../fonts/NotoSansArabic-Regular.ttf') format('truetype'); font-display: swap;}
+* {box-sizing: border-box}
+body {margin:0; padding:24px; background:#11131a; color:#eee; font-family:NotoArabic, sans-serif}
+main {max-width:900px; margin:auto}
+h1 {font-size:1.35rem}
+p {color:#bfc6d0; line-height:1.8}
+.frame {position:relative; display:flex; align-items:flex-end; justify-content:center; aspect-ratio:16/9; overflow:hidden; background:linear-gradient(145deg,#292c26,#0a1015 55%,#49463b); border:1px solid #616775; margin:20px 0}
+.frame::before {content:'معاينة توضيحية — ليست من داخل اللعبة'; position:absolute; top:16px; right:18px; color:#b7b9bd; font-size:.75rem}
+.subtitle {direction:rtl; unicode-bidi:plaintext; text-align:center; color:var(--color); font-size:clamp(16px,3vw,28px); line-height:1.45; max-width:82%; margin:0 0 5%; font-weight:400; text-shadow:-1px -1px 2px #000,1px 1px 2px #000,0 2px 4px #000; overflow-wrap:break-word}
+.controls {display:flex; gap:1rem; flex-wrap:wrap; align-items:center;}
+label {display:flex; gap:.5em; align-items:center}
+select, textarea {font:inherit; background:#252c37; color:white; border:1px solid #596575; border-radius:5px; padding:.4rem}
+textarea {width:100%; min-height:5em; resize:vertical; direction:rtl}
+</style>
+</head>
+<body><main>
+<h1>معاينة شكل الترجمة العربية</h1>
+<p>تصور مستقل مستوحى من الصور: نص في أسفل الشاشة، في الوسط، مع حدود داكنة وألوان مختلفة للشخصيات. لا تمثّل هذه الصفحة اللعبة ولا تثبت أنها تدعم العربية أو اتجاه الكتابة.</p>
+<div class="frame"><div id="subtitle" class="subtitle" style="--color:#f1eee3" lang="ar">تود! ماذا تفعل بحق الجحيم؟</div></div>
+<div class="controls"><label for="color">لون الحوار <select id="color"><option value="#f1eee3">أبيض</option><option value="#86cefa">أزرق</option><option value="#99e983">أخضر</option></select></label></div>
+<p><label for="text">نص تجريبي</label></p>
+<textarea id="text" lang="ar" dir="rtl" maxlength="500">تود! ماذا تفعل بحق الجحيم؟</textarea>
+</main><script>
+const text = document.getElementById('text'), subtitle = document.getElementById('subtitle');
+text.addEventListener('input', () => { subtitle.textContent = text.value; });
+document.getElementById('color').addEventListener('change', e => subtitle.style.setProperty('--color', e.target.value));
+</script></body></html>
