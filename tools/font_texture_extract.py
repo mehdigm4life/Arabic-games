@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Experimental read-only decoder for one-page MSV5 font texture samples.
 
-Only the specific platform 2, single-mip, 0x04 format/layout observed in the
-provided fonts is accepted. Color interpretation is based on TTG Tools; the
-result is not validated in-game. Requires Pillow; creates a new PNG only.
+Only the observed single-page, single-mip, 0x04 layouts are accepted:
+kind 4/platform 2 with a 20-byte async-size adjustment, or kind 7/platform 0
+with an exact async size. Color interpretation is based on TTG Tools and visual
+inspection; results are not validated in-game. Requires Pillow.
 """
 import argparse
 import struct
@@ -26,7 +27,8 @@ def decode(data):
     _, count = struct.unpack_from('<II', data, pos); pos += 8
     if count != 1: raise ValueError('only one-page textures supported')
     kind, flag_size, _, platform_size, platform = struct.unpack_from('<5I', data, pos); pos += 20
-    if (kind,flag_size,platform_size,platform) != (4,8,8,2): raise ValueError('unsupported texture platform/header')
+    if flag_size != 8 or platform_size != 8 or (kind,platform) not in ((4,2),(7,0)):
+        raise ValueError('unsupported texture platform/header')
     for _ in range(2):
         if pos + 8 > end: raise ValueError('truncated texture name')
         size, length = struct.unpack_from('<II', data, pos); pos += 8
@@ -40,7 +42,8 @@ def decode(data):
     if mips != 1 or fmt != 4 or not (1 <= width <= 4096 and 1 <= height <= 4096):
         raise ValueError('unsupported texture dimensions, mips, or format')
     payload = data[end:]
-    if len(payload) != width*height*2 or async_size != len(payload)+20:
+    expected_async = len(payload) + (20 if (kind,platform)==(4,2) else 0)
+    if len(payload) != width*height*2 or async_size != expected_async:
         raise ValueError('texture payload does not match single-page dimensions')
     rgba=bytearray(width*height*4)
     for i in range(width*height):

@@ -32,6 +32,18 @@ class UnicodeFontProbeTests(unittest.TestCase):
         old_im, _ = decode(data); new_im, _ = decode(bytes(checked))
         self.assertEqual(old_im.crop((0,0,32,64)).tobytes(), new_im.crop((0,0,32,64)).tobytes())
         self.assertNotEqual(old_im.tobytes(), new_im.tobytes())
+    def test_original_platform_variant(self):
+        data=bytearray(make_font())
+        marker=struct.pack('<II5I',0,1,4,8,273,8,2)
+        at=data.find(marker)
+        self.assertNotEqual(at,-1)
+        data[at:at+len(marker)]=struct.pack('<II5I',0,1,7,8,273,8,0)
+        struct.pack_into('<I',data,12,64*64*2)
+        result=build(bytes(data),FONT,[ord('ﻣ')],size=16,baseline=30)
+        start=20+12*struct.unpack_from('<I',result,16)[0]
+        flag=start+8+struct.unpack_from('<I',result,start+4)[0]
+        check=bytearray(result);check[flag]=ord('0')
+        self.assertEqual(decode(bytes(check))[0].size,(64,64))
     def test_reject_invalid_or_existing_characters(self):
         for cps in ([], [65], [0x10ffff], [0xffff]):
             with self.assertRaises(ValueError): build(make_font(), FONT, cps, size=16)

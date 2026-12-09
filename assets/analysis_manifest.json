@@ -43,6 +43,18 @@
       "member": "assets/_resourcedescriptions_500_all_rus.lenc",
       "size": 187,
       "sha256": "03138da1c5fe4873ab76c41057b3a10ce5040da3f06bb4523bba231bb6a05a6e"
+    },
+    {
+      "archive": "wolf_project_and_engine_lua.zip",
+      "member": "Fables_android-adreno_Engine_Lua_data.ttarch2",
+      "size": 138615,
+      "sha256": "1cf4b4f87d2dbf3dda40b68e6a71f22ebb9b596f4370ae655a6ffeda31f36391"
+    },
+    {
+      "archive": "wolf_project_and_engine_lua.zip",
+      "member": "Fables_android-mali_Project_all.ttarch2",
+      "size": 22611600,
+      "sha256": "ea6f8229c42d829796fef1caea2d2e6ee98515680c5926da31213744ab096644"
     }
   ]
 }
