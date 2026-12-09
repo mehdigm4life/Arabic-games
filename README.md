@@ -93,7 +93,7 @@ python3 -m unittest discover -s tests -v
 
 ### تخزين ملفات اللعبة الكبيرة
 
-ملفات اللعبة وحزمتا التحليل غير موجودة في Git. الأصول الأصلية محفوظة في Google Drive تحت `MyDrive/ArabicGames/TheWolfAmongUs`، واستمرار الوصول إليها يعتمد على بقائها وأذونات الحساب. يحتوي `assets/analysis_manifest.json` على أحجام وبصمات الملفات داخل حزمتي التحليل للتحقق من تطابقها؛ لا يضم الأصول نفسها ولا يضمن الاحتفاظ بها. للتحقق محليًا، ضع `wolf_analysis_files.zip` و`wolf_engine_and_fonts_analysis.zip` في مجلد ثم شغّل:
+ملفات اللعبة وحزم التحليل غير موجودة في Git. الأصول الأصلية محفوظة في Google Drive تحت `MyDrive/ArabicGames/TheWolfAmongUs`، واستمرار الوصول إليها يعتمد على بقائها وأذونات الحساب. يحتوي `assets/analysis_manifest.json` على أحجام وبصمات ملفات التحليل للتحقق من تطابقها؛ لا يضم الأصول نفسها ولا يضمن الاحتفاظ بها. للتحقق محليًا، ضع `wolf_analysis_files.zip` و`wolf_engine_and_fonts_analysis.zip` و`wolf_project_and_engine_lua.zip` في مجلد ثم شغّل:
 
 ```sh
 python3 tools/verify_analysis_archives.py /path/to/folder
