@@ -1,2 +1,5 @@
 fonttools>=4.50,<5
 uharfbuzz>=0.40,<1
+pillow>=10,<13
+arabic-reshaper>=3.0,<4
+python-bidi>=0.6,<1
