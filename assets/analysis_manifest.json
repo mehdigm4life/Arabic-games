@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "note": "Fingerprints only; archives and game files are not included.",
+  "files": [
+    {
+      "archive": "wolf_analysis_files.zip",
+      "member": "russian_episode1.ttarch2",
+      "size": 501500,
+      "sha256": "ace98aab08cfb2cb1b2524a81d2dff12e20fc1f9ba3cbdf85865410d519aeac3"
+    },
+    {
+      "archive": "wolf_analysis_files.zip",
+      "member": "Fables_android-adreno_Fables101_data.ttarch2",
+      "size": 1466238,
+      "sha256": "7c2f8b74357d319c2b29b925b9f984151349f016800a148b8bbf66814a194499"
+    },
+    {
+      "archive": "wolf_analysis_files.zip",
+      "member": "Fables_android-adreno_Menu_data.ttarch2",
+      "size": 802078,
+      "sha256": "a4b53a762cf14a17eba69fbc6feb5844be9ec389bfddbbbed0992d98a4e08ed9"
+    },
+    {
+      "archive": "wolf_engine_and_fonts_analysis.zip",
+      "member": "assets/guest_libs/libGameEngine.so",
+      "size": 13109008,
+      "sha256": "365d46e5abc5ae0a90932b03ba43a16927cd8dbc1f7cfa194b9e63aac9f5f93b"
+    },
+    {
+      "archive": "wolf_engine_and_fonts_analysis.zip",
+      "member": "assets/Fables_all_rus_by_Tolma4Team.ttarch2",
+      "size": 8492568,
+      "sha256": "b01abb4d822880b0318352789a5a0de5b3b9ca157aebd255dfe5d0dddf952f34"
+    },
+    {
+      "archive": "wolf_engine_and_fonts_analysis.zip",
+      "member": "assets/RestorationTranslation500_all_rus.lenc",
+      "size": 908,
+      "sha256": "c77879e8809b9fde45c240b3ffed7909eef2fa6e1263a905ded81bab1234f7b5"
+    },
+    {
+      "archive": "wolf_engine_and_fonts_analysis.zip",
+      "member": "assets/_resourcedescriptions_500_all_rus.lenc",
+      "size": 187,
+      "sha256": "03138da1c5fe4873ab76c41057b3a10ce5040da3f06bb4523bba231bb6a05a6e"
+    }
+  ]
+}
