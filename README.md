@@ -78,3 +78,5 @@ python3 -m unittest discover -s tests -v
 ### أطلس عربي تجريبي
 
 `python3 tools/make_arabic_atlas.py fonts/NotoSansArabic-Regular.ttf /path/to/new-atlas` يُنشئ صورة أحرف ومقاييس بصيغة عامة بعد تثبيت `requirements-font.txt`. جُرّب على الخط المرشح وأنتج 1123 رمزًا تشمل أشكال عرض عربية، لكن الناتج ليس ملف `.font` للعبة ولا يدعم التشكيل أو RTL بذاته. يلزم تحويله وتكييف الإحداثيات والصفحات مع صيغة اللعبة الفعلية والتحقق من ترميزها ومحركها قبل أي استخدام داخل اللعبة.
+
+تصدّر `python3 tools/font_glyph_export.py /path/to/file.font /path/to/new-glyphs.json` إحداثيات ومقاييس المحارف للنسق المرصود فقط دون تعديل الخط؛ لا تُنشئ خطًا متوافقًا مع اللعبة.
